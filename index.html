@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIS 104 Unit 3 — Master Cheatsheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --paper: #faf7f0;
+    --aged: #f0ead6;
+    --accent: #8b1a1a;
+    --gold: #c8922a;
+    --teal: #1a5f6b;
+    --muted: #7a6e5c;
+    --border: #d4c9a8;
+    --highlight: #fff3cd;
+    --tag-china: #c0392b;
+    --tag-japan: #e67e22;
+    --tag-korea: #27ae60;
+    --tag-vietnam: #8e44ad;
+    --tag-global: #2980b9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* ─── HEADER ─── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px 48px 28px;
+    border-bottom: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 40px,
+      rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px
+    );
+  }
+  .masthead-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .masthead h1 span { color: var(--gold); }
+  .masthead-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-top: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: #ccc;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .dot-china { background: var(--tag-china); }
+  .dot-japan { background: var(--tag-japan); }
+  .dot-korea { background: var(--tag-korea); }
+  .dot-vietnam { background: var(--tag-vietnam); }
+  .dot-global { background: var(--tag-global); }
+
+  /* ─── NAV TABS ─── */
+  .nav-bar {
+    background: var(--aged);
+    border-bottom: 2px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 12px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; border: none; background: transparent;
+    color: var(--muted); white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── SECTION HEADERS ─── */
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; font-weight: 700;
+    color: var(--ink);
+    padding-bottom: 12px;
+    border-bottom: 3px double var(--border);
+    margin-bottom: 28px;
+  }
+  .sec-title span { color: var(--accent); }
+
+  /* ─── CARDS ─── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-bottom: 32px; }
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 3px;
+    padding: 20px;
+    box-shadow: 2px 3px 0 var(--border);
+  }
+  .card.china { border-top-color: var(--tag-china); }
+  .card.japan { border-top-color: var(--tag-japan); }
+  .card.korea { border-top-color: var(--tag-korea); }
+  .card.vietnam { border-top-color: var(--tag-vietnam); }
+  .card.global { border-top-color: var(--tag-global); }
+
+  .card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 2px;
+    display: inline-block; margin-bottom: 10px;
+  }
+  .card-tag.china { background: #fde8e8; color: var(--tag-china); }
+  .card-tag.japan { background: #fef3e2; color: var(--tag-japan); }
+  .card-tag.korea { background: #e8f8ee; color: var(--tag-korea); }
+  .card-tag.vietnam { background: #f5e8ff; color: var(--tag-vietnam); }
+  .card-tag.global { background: #e3f0fb; color: var(--tag-global); }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .card p { font-size: 0.87rem; color: #333; margin-bottom: 8px; }
+  .card ul { padding-left: 16px; margin-top: 6px; }
+  .card ul li { font-size: 0.85rem; color: #333; margin-bottom: 4px; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 32px; margin-bottom: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 10px; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .tl-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 1px;
+    background: var(--ink); color: white;
+    padding: 3px 8px; border-radius: 2px;
+    display: inline-block; margin-bottom: 6px;
+    position: relative;
+  }
+  .tl-year::before {
+    content: '';
+    position: absolute; left: -26px; top: 50%; transform: translateY(-50%);
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--gold); border: 2px solid var(--ink);
+  }
+  .tl-block { margin-bottom: 20px; }
+  .tl-event {
+    font-size: 0.87rem; padding: 4px 0; display: flex; align-items: flex-start; gap: 8px;
+  }
+  .tl-country {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; font-weight: 600;
+    padding: 2px 6px; border-radius: 2px;
+    white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+  }
+  .tl-country.china { background: #fde8e8; color: var(--tag-china); }
+  .tl-country.japan { background: #fef3e2; color: var(--tag-japan); }
+  .tl-country.korea { background: #e8f8ee; color: var(--tag-korea); }
+  .tl-country.vietnam { background: #f5e8ff; color: var(--tag-vietnam); }
+  .tl-country.global { background: #e3f0fb; color: var(--tag-global); }
+
+  /* ─── READING SUMMARIES ─── */
+  .reading-block {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--teal);
+    border-radius: 3px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+  }
+  .reading-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--teal); margin-bottom: 6px;
+  }
+  .reading-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; color: var(--muted);
+    margin-bottom: 12px; letter-spacing: 1px;
+  }
+  .reading-block p { font-size: 0.88rem; margin-bottom: 8px; }
+  .reading-block ul { padding-left: 18px; }
+  .reading-block ul li { font-size: 0.87rem; margin-bottom: 5px; }
+  .reading-block .key-quote {
+    background: var(--highlight);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px; margin: 12px 0;
+    font-style: italic; font-size: 0.87rem;
+    color: #444;
+  }
+  .reading-block .essay-tip {
+    background: #e8f5e9;
+    border-left: 3px solid var(--tag-korea);
+    padding: 10px 14px; margin-top: 12px;
+    font-size: 0.85rem;
+  }
+  .reading-block .essay-tip strong { color: var(--tag-korea); }
+
+  /* ─── ESSAY GUIDE ─── */
+  .essay-block {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 3px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+  }
+  .essay-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .essay-block .thesis {
+    background: #fff8f0;
+    border: 1px dashed var(--gold);
+    padding: 12px 16px; margin: 12px 0;
+    font-size: 0.87rem;
+  }
+  .essay-block .thesis strong { color: var(--gold); display: block; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; }
+  .essay-block ol { padding-left: 20px; }
+  .essay-block ol li { font-size: 0.87rem; margin-bottom: 6px; }
+
+  /* ─── KEY CONCEPTS TABLE ─── */
+  .concept-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; font-size: 0.85rem; }
+  .concept-table th {
+    background: var(--ink); color: white;
+    padding: 10px 14px; text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .concept-table td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .concept-table tr:nth-child(even) td { background: var(--aged); }
+  .concept-table .term {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600; font-size: 0.82rem;
+    color: var(--teal);
+  }
+
+  /* ─── CONNECTIONS BOX ─── */
+  .connections {
+    background: var(--ink); color: var(--paper);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .connections h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .connections ul { padding-left: 18px; }
+  .connections ul li { font-size: 0.87rem; margin-bottom: 8px; line-height: 1.6; color: #ddd; }
+  .connections ul li strong { color: white; }
+
+  /* ─── HIGHLIGHT BOXES ─── */
+  .callout {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--highlight); border: 1px solid #e6d87a;
+    border-radius: 3px; padding: 14px 16px; margin-bottom: 18px;
+  }
+  .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .callout p { font-size: 0.87rem; color: #555; }
+  .callout p strong { color: var(--ink); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 700px) {
+    .masthead { padding: 24px 20px 20px; }
+    .masthead h1 { font-size: 1.8rem; }
+    .container { padding: 20px 14px 60px; }
+    .cards { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .nav-bar { display: none; }
+    .section { display: block !important; }
+    .masthead { background: #1a1209 !important; -webkit-print-color-adjust: exact; }
+    body { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <h1>HIS 104 · Unit 3 <span>Master Cheatsheet</span></h1>
+    <div class="masthead-sub">A New Balance of Power · Spring 2026 · Weeks 9–11</div>
+    <div class="legend">
+      <div class="legend-item"><div class="dot dot-china"></div> China</div>
+      <div class="legend-item"><div class="dot dot-japan"></div> Japan</div>
+      <div class="legend-item"><div class="dot dot-korea"></div> Korea</div>
+      <div class="legend-item"><div class="dot dot-vietnam"></div> Vietnam</div>
+      <div class="legend-item"><div class="dot dot-global"></div> Global</div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="show('readings')">📚 Reading Summaries</button>
+    <button class="nav-tab" onclick="show('slides')">🖥 Slides + Connections</button>
+    <button class="nav-tab" onclick="show('timeline')">📅 Timeline</button>
+    <button class="nav-tab" onclick="show('concepts')">🔑 Key Concepts</button>
+    <button class="nav-tab" onclick="show('essays')">✍️ Essay Guide</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════════
+     SECTION 1: READING SUMMARIES
+══════════════════════════════════════════════════ -->
+<section class="section active" id="readings">
+  <div class="sec-title">📚 Reading <span>Summaries</span></div>
+
+  <div class="reading-block">
+    <h3>1. Sun Yat-sen's Reform Proposal (1894)</h3>
+    <div class="reading-meta">SOURCE TYPE: Primary — Political Proposal · CONTEXT: Pre-revolutionary China, Qing Dynasty</div>
+    <p>Sun Yat-sen, trained as a British physician in Hong Kong, traveled to Tianjin to propose moderate reforms to powerful Qing official Li Hongzhang. His goal was to explain why China was falling behind the West and Japan, and to offer a solution beyond just buying "ships and guns."</p>
+    <p><strong>The Four Basics of National Wealth:</strong></p>
+    <ul>
+      <li><strong>Development of Human Talent</strong> — every person utilizes their abilities fully</li>
+      <li><strong>Utilization of Land</strong> — all land resources maximally exploited</li>
+      <li><strong>Efficiency of Objects</strong> — all tools/machines used to maximum capacity</li>
+      <li><strong>Free Circulation of Goods</strong> — free trade and market circulation</li>
+    </ul>
+    <p><strong>Why China Failed vs. Japan Succeeded:</strong> Japan succeeded because it applied these four principles nationwide with no opposition. China failed due to lack of dedicated reformers, entrenched traditional ideas, and systemic obstruction — even Li Hongzhang himself faced opposition from colleagues despite his power (he built the Beiyang Fleet and railroads).</p>
+    <p><strong>Sun's Alienation:</strong> Sun could not meet Li Hongzhang because he lacked the "eight-legged essay" credentials of the exam system, had no northern connections, and was a Cantonese outsider. This rejection pushed him toward revolution.</p>
+    <div class="key-quote">"The real reason for Europe's wealth and power did not lie in military superiority alone."</div>
+    <div class="essay-tip"><strong>🎯 Essay Angle:</strong> Sun's proposal illustrates the tension between reform and revolution in late Qing China. His rejection shows how the examination system and regional politics blocked modernization — the same systemic problems he later sought to overthrow entirely.</div>
+  </div>
+
+  <div class="reading-block">
+    <h3>2. Liang Qichao's Observations of the United States (1903)</h3>
+    <div class="reading-meta">SOURCE TYPE: Primary — Travel Writing / Political Essay · CONTEXT: Chinese reformer in exile after failed 1898 Hundred Days</div>
+    <p>Liang Qichao (1873–1929), one of China's most important reformers, traveled to New York and San Francisco while in exile. His account is both a critique of American capitalism and a harsh self-critique of the Chinese people.</p>
+    <p><strong>On America:</strong></p>
+    <ul>
+      <li>"Vertical civilization" — skyscrapers symbolize advancement; the higher you live, the more civilized</li>
+      <li>American "trusts" (like J.P. Morgan's empire) control 80% of capital — Liang fears China will be victimized</li>
+      <li>Despite wealth, 70% of American wealth held by 200,000 people → "socialism cannot be avoided"</li>
+      <li>Lynching exposes hypocrisy of American democracy and the Declaration of Independence</li>
+    </ul>
+    <p><strong>His Key Conclusions About China:</strong></p>
+    <ul>
+      <li><strong>Clansmen, not citizens</strong> — Chinese organized around family/clan, not nation</li>
+      <li><strong>Village mentality</strong> — loyalty to locality, not nation-state</li>
+      <li><strong>Unfitness for freedom</strong> — Chinese in San Francisco are "disorderly"; democracy now would be "national suicide"</li>
+      <li><strong>Need for autocracy first</strong> — 20–50 years of strong rule (like Cromwell, Shang Yang) before democracy is possible</li>
+    </ul>
+    <div class="key-quote">Liang asks: "Are blacks alone not people?" — calling out American hypocrisy on race and civilization.</div>
+    <div class="essay-tip"><strong>🎯 Essay Angle:</strong> Liang's essay is crucial for understanding WHY many Chinese reformers (and later communists) rejected immediate liberal democracy. His observations about inequality in America also foreshadow socialist thinking in China.</div>
+  </div>
+
+  <div class="reading-block">
+    <h3>3. Fukuzawa Yukichi — An Outline of a Theory of Civilization (1875)</h3>
+    <div class="reading-meta">SOURCE TYPE: Primary — Political Philosophy · CONTEXT: Meiji Japan, Civilization & Enlightenment (bunmei kaika) movement</div>
+    <p>Fukuzawa Yukichi (1835–1901), former samurai and Japan's leading intellectual modernizer, argued that Japan must deliberately adopt Western civilization to advance. His framework defined three stages of civilization:</p>
+    <ul>
+      <li><strong>Savagery</strong> — primitive, unstable dwellings and food</li>
+      <li><strong>Barbarism (Semideveloped)</strong> — agriculture and housing exist; Japan, China, and Turkey at this stage in 1875</li>
+      <li><strong>Civilization (Enlightened)</strong> — individual autonomy, intellectual freedom; Western Europe and the US</li>
+    </ul>
+    <p><strong>"Spirit of a Nation" argument:</strong> Civilization comes not from great leaders but from the collective spirit of a people. Washington didn't win American independence — the "spirit of independence" among the people did. Therefore Japan's task is to cultivate a new national spirit through <em>education</em>.</p>
+    <p><strong>Intelligence vs. Virtue:</strong> Japan is not morally inferior to the West — the gap is in <em>intelligence</em> (science, industry, commerce, arts). Japan must close this gap urgently.</p>
+    <div class="key-quote">"Yesterday's eccentric notions become today's common knowledge." — Fukuzawa on challenging orthodoxy.</div>
+    <div class="essay-tip"><strong>🎯 Essay Angle:</strong> Fukuzawa's work is the intellectual foundation for Meiji Japan's modernization — and its imperialism. His three-stage view of civilization ranked Asia as "barbarian," implicitly justifying Japan's mission to "civilize" Korea and China — which connects directly to the Imperial Rescript and later Japanese colonialism.</div>
+  </div>
+
+  <div class="reading-block">
+    <h3>4. The Imperial Rescript on Education (1890)</h3>
+    <div class="reading-meta">SOURCE TYPE: Primary — Imperial Decree · CONTEXT: Meiji Japan, nation-building and ideological consolidation</div>
+    <p>Issued in 1890 during a crisis of national identity, the Rescript was a short, aphoristic text read aloud in every Japanese school. It wasn't a law — it was a <em>moral instruction</em> from the Emperor, mimicking sacred speech. Its purpose: fix eroding public morality and build national unity.</p>
+    <p><strong>Core Ethical Precepts (combined Confucian + imperial):</strong></p>
+    <ul>
+      <li>Filial piety to parents, harmony in family and friendship</li>
+      <li>Personal modesty, benevolence, and intellectual development</li>
+      <li>Respect the constitution and advance the public good</li>
+    </ul>
+    <p><strong>Kokutai (National Polity):</strong> The Emperor is the source of national virtue. Loyalty (chū) and filial piety (kō) to the throne are the foundations of the Japanese character. In emergencies: "offer yourselves courageously to the state."</p>
+    <p><strong>Inoue Tetsujirō's Commentary (Social Darwinist twist):</strong> Japan is a small country surrounded by foreign enemies who already colonized India, Korea, Vietnam. Therefore, Japanese subjects must value their lives "lightly as dust" and be prepared to sacrifice for the nation.</p>
+    <div class="key-quote">Original Zhu Xi teachings focused on community virtues. The Meiji version repurposed them for the <em>state</em> — loyalty to the ruler was added where it didn't exist before.</div>
+    <div class="essay-tip"><strong>🎯 Essay Angle:</strong> The Rescript shows how Meiji Japan blended Confucian tradition with modern nationalism and Social Darwinism. Fukuzawa provided the "why modernize" argument; the Rescript provided the "how to obey" mechanism. Together they built the ideological engine of Japanese imperialism.</div>
+  </div>
+
+  <div class="reading-block">
+    <h3>5. Lost Names: Scenes from a Korean Boyhood (Richard E. Kim)</h3>
+    <div class="reading-meta">SOURCE TYPE: Semi-autobiographical Fiction · CONTEXT: Japanese colonial rule in Korea, 1933–1945</div>
+    <p><strong>Genre note:</strong> Kim calls it fiction, but most readers treat it as memoir. The Korean/Japanese title translates as "violently, forcibly taken away" — the "lost names" refers to Koreans being forced to take Japanese names.</p>
+    <p><strong>Chapter 1 — "Crossing" (1933):</strong> The family flees Korea for Manchuria. The father, a known resistance fighter, is beaten by Japanese Thought Police at the border but released. The family crosses the frozen Tuman River at night with refugees — a harrowing, symbolic escape.</p>
+    <p><strong>Chapter 2 — "Homecoming" (1938):</strong> The family returns for the grandfather's apple orchard. Key events:</p>
+    <ul>
+      <li>School = military indoctrination: drills, bowing toward Tokyo, singing Japanese martial songs celebrating the Rape of Nanking</li>
+      <li>The narrator sings "Danny Boy" in English (learned from missionaries) → a Japanese teacher beats him</li>
+      <li>A Korean classmate acts as collaborator, informing on the narrator's family</li>
+      <li>The Korean teacher physically defends the narrator, gets arrested, then flees to the resistance in Manchuria — later killed by Soviet troops as a suspected "Japanese spy"</li>
+      <li>Grandfather's advice: "The Japanese can insult you and humiliate you... but they can't take your brain away"</li>
+    </ul>
+    <p><strong>Final Chapter — Liberation (August 15, 1945):</strong> The Emperor's surrender announcement on radio. The grandfather retrieves a hidden Korean flag. The Japanese Shinto priest begs the family for protection — they shelter him despite anger. The father returns from a detention camp. The narrator helps plan the bloodless takeover of the police station. The father gives him the Japanese police chief's saber: "It is your world now."</p>
+    <div class="key-quote">The father's lament: his generation were "ineffective" and "preoccupied with our individual survivals" — they waited for liberation to fall "from the sky" rather than winning it themselves.</div>
+    <div class="essay-tip"><strong>🎯 Essay Angle:</strong> Lost Names personalizes Japanese colonialism in Korea — showing how assimilation policies (doka), the kempeitai, school indoctrination, land seizure, and the suppression of Korean identity affected everyday life. It also shows the moral complexity of collaboration vs. resistance — not all Koreans resist, and not all Japanese are cruel.</div>
+  </div>
+
+  <div class="reading-block">
+    <h3>6. Under the Mushroom-Shaped Cloud (Dr. Shuntaro Hida)</h3>
+    <div class="reading-meta">SOURCE TYPE: Primary — Eyewitness Testimony · CONTEXT: Hiroshima atomic bombing, August 6, 1945</div>
+    <p>Dr. Hida was a young military doctor stationed near Hiroshima. His account describes what he saw in the days and weeks after the bombing.</p>
+    <p><strong>Immediate horrors:</strong> Survivors' skin hung "like ragged cloth." Extreme swelling made faces unrecognizable. Bodies filled water and ground. Iron bed frames bent and crushed. Many victims had their intestines forced out by the pressure blast.</p>
+    <p><strong>"Atomic Disease" (radiation sickness):</strong></p>
+    <ul>
+      <li>~1 week post-bomb: some patients seemed to be recovering</li>
+      <li>Sudden onset: fever above 40°C, necrotic tonsils, bleeding from all mucous membranes, hair loss</li>
+      <li>Death was systematic — "obeying the laws of nuclear physics" based on radiation dose</li>
+    </ul>
+    <p><strong>Long-term effects:</strong> Keloids, cataracts, leukemia, malignant tumors, microcephaly in children exposed in utero. Chromosome abnormalities potentially lasting into second and third generations.</p>
+    <p><strong>Psychological effects:</strong> "Keloid of the heart" and "leukemia of the spirit." Social breakdown: children abandoned parents, husbands abandoned wives (but mothers stayed with children). Survivors felt "incommunicable" suffering — unless you were there, you cannot understand.</p>
+    <div class="key-quote">Survivors were "never happy, having lost their families, homes, and livelihoods" — the damage was total: physical, psychological, social.</div>
+    <div class="essay-tip"><strong>🎯 Essay Angle:</strong> This reading connects to the slides' debate about whether the atomic bombing was "necessary." Hida's testimony humanizes the statistics — use it to argue that the human cost of the bombs was unprecedented and ongoing, and that the debate about justification cannot ignore these lived realities.</div>
+  </div>
+
+  <div class="reading-block">
+    <h3>7. To Live (Yu Hua) — Novel Excerpt</h3>
+    <div class="reading-meta">SOURCE TYPE: Historical Fiction · CONTEXT: Chinese Civil War and Communist Revolution, mid-20th century</div>
+    <p>Fugui is a former wealthy landlord's son who gambles away his family fortune. The excerpt follows his descent and survival through revolutionary China.</p>
+    <ul>
+      <li>After losing everything to Long Er, Fugui rents back his own land as a peasant farmer</li>
+      <li>His wife Jiazhen returns and joins him in field labor, despite her upper-class upbringing</li>
+      <li>Forcibly conscripted by Nationalist troops to pull a cannon northward</li>
+      <li>Witnesses the horror of the Civil War siege: soldiers fighting "like wild wolves" for food, thousands of wounded soldiers dumped to freeze in snow</li>
+      <li>After the Liberation Army captures him, he is treated humanely and given money to go home</li>
+      <li>Returns to find: mother dead, daughter Fengxia mute from fever</li>
+      <li><strong>The irony:</strong> Long Er — who took Fugui's land — is executed as a "despotic landlord" under land reform. Fugui realizes if he hadn't gambled, <em>he</em> would have faced the firing squad</li>
+    </ul>
+    <div class="key-quote">"As long as our family could be together every day, we have all the good fortune we need." — Fugui and Jiazhen's ultimate philosophy.</div>
+    <div class="essay-tip"><strong>🎯 Essay Angle:</strong> To Live illustrates how ordinary Chinese people experienced the Civil War and Communist revolution — not as ideological actors but as survivors. The accidental nature of Fugui's survival (his own vices saved his life) comments on how large historical forces crush individuals unpredictably.</div>
+  </div>
+
+  <div class="reading-block">
+    <h3>8. Ho Chi Minh & Vo Nguyen Giap — Writings</h3>
+    <div class="reading-meta">SOURCE TYPE: Primary — Declaration + Military Strategy · CONTEXT: Vietnamese independence movement, 1945–1966</div>
+    <p><strong>Ho Chi Minh's Declaration of Independence (September 2, 1945):</strong></p>
+    <ul>
+      <li>Opens by quoting the U.S. Declaration of Independence and French Declaration of the Rights of Man — brilliant rhetorical strategy to use Western values against Western colonialism</li>
+      <li>Lists 80 years of French abuses: built more prisons than schools, monopolized trade, imposed opium and alcohol, imposed unjust taxes, massacred patriots</li>
+      <li><strong>The "Double Yoke":</strong> In 1940, the French handed Vietnam to the Japanese, subjecting Vietnamese to two oppressors simultaneously — causing a famine that killed 2 million</li>
+      <li>Claims Vietnam "wrested independence from the Japanese," not the French</li>
+      <li>Declares all treaties with France null and void</li>
+    </ul>
+    <p><strong>Vo Nguyen Giap — "The War of Liberation" (1955, 1959):</strong></p>
+    <ul>
+      <li>Three stages: defensive → equilibrium/stalemate → counteroffensive</li>
+      <li>"People's war" and "peasants' war" — turns every citizen into a soldier, every village into a fortress</li>
+      <li>Guerrilla tactics: destroy enemy manpower, not hold territory; attack only when victory is certain; use "flexibility, rapidity, surprise, sudden attack"</li>
+      <li>Logistics: "take the matériel from the enemy and turn it against him" — no domestic arms industry needed</li>
+    </ul>
+    <p><strong>Ho Chi Minh's Appeal (1966):</strong> Responds to U.S. escalation (400,000 troops, carpet bombing). Declares: "Nothing is more precious than independence and freedom." War may last 10–20 years but the people will not be intimidated.</p>
+    <div class="key-quote">"Nothing is more precious than independence and freedom." — Ho Chi Minh, 1966.</div>
+    <div class="essay-tip"><strong>🎯 Essay Angle:</strong> Ho Chi Minh's Declaration brilliantly weaponizes Western liberal ideology. The irony is that the U.S. — which championed self-determination at Versailles — later became the colonial power fighting Vietnamese independence. Giap's military strategy explains how a peasant army defeats a superpower.</div>
+  </div>
+
+  <div class="reading-block">
+    <h3>9. Grave of the Fireflies (Film — Isao Takahata, 1988)</h3>
+    <div class="reading-meta">SOURCE TYPE: Film / Animated · CONTEXT: WWII Japan, firebombing of Kobe, civilian suffering</div>
+    <p>The film opens with Seita's death in a train station — then flashes back to explain how he and his sister Setsuko died. Their mother dies from burns after U.S. firebombing destroys their Kobe home. They move to their aunt's house; as food grows scarce, she grows resentful and treats them as burdens. Seita takes Setsuko to an abandoned bomb shelter, where they try to create childhood joy (catching fireflies) but slowly starve. Setsuko dies from malnutrition. Seita cremates her remains and dies alone shortly after. Their spirits reunite to watch over modern Kobe.</p>
+    <div class="key-quote">The fireflies are a metaphor: they glow brilliantly and then die quickly — like the children's innocent lives amid wartime destruction.</div>
+    <div class="essay-tip"><strong>🎯 Essay Angle:</strong> The film shows the civilian cost of war from the Japanese perspective — not militarism or imperialism, but two orphaned children. It connects to the slides' data: 40% of Japan's urban area was destroyed, 9 million homeless. The film is also about the failure of community and family structures to care for their own under extreme duress.</div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SECTION 2: SLIDES + CONNECTIONS
+══════════════════════════════════════════════════ -->
+<section class="section" id="slides">
+  <div class="sec-title">🖥 Slides Content + <span>Reading Connections</span></div>
+
+  <div class="cards">
+    <div class="card china">
+      <div class="card-tag china">China — Week 9</div>
+      <h3>Reformers & Revolutionaries</h3>
+      <p><strong>The "Hundred Days of Reform" (1898):</strong> Guangxu Emperor + Kang Youwei tried to reform the exam system, remodel bureaucracy, modernize science. The Empress Dowager Cixi staged a coup and ended it.</p>
+      <p><strong>The Boxer Rebellion (1900):</strong> "Righteous and Harmonious Fists" rose up against foreigners → crushed by 8-nation force → China paid 450 million taels indemnity.</p>
+      <p><strong>Regional trends:</strong> Warlordism, vernacular press (Shen Bao, Min Bao), ethno-nationalism (minzu 民族)</p>
+      <p><em>→ Connects to Sun Yat-sen (Reading 1) and Liang Qichao (Reading 2): both reformers respond to China's failure to modernize</em></p>
+    </div>
+
+    <div class="card china">
+      <div class="card-tag china">China — Week 9</div>
+      <h3>Sun Yat-sen & Revolution</h3>
+      <p>Founded the Revolutionary Alliance (Tongmeng Hui) in Tokyo in 1905. Developed Three People's Principles: 民族 (nationalism), 民权 (democracy), 民生 (livelihood).</p>
+      <p>The Wuchang Uprising (Oct. 9, 1911): accidental explosion → New Army mutinied → provinces seceded → Qing Dynasty fell.</p>
+      <p>Republic of China formed; Yuan Shikai became president using military power. He briefly declared himself emperor in 1915 and died 1916.</p>
+      <p><em>→ Connects to Reading 1: Sun's 1894 rejection by Li Hongzhang was a turning point toward revolution</em></p>
+    </div>
+
+    <div class="card japan">
+      <div class="card-tag japan">Japan — Week 9</div>
+      <h3>The Rise of Japanese Empire</h3>
+      <p><strong>Treaty of Shimonoseki (1895):</strong> After First Sino-Japanese War — China cedes Taiwan, renounces Korea, pays 200 million taels.</p>
+      <p><strong>Triple Intervention (1895):</strong> Russia, France, Germany force Japan to give back Liaodong. Tokutomi Soho: "sincerity and justice did not amount to a thing if you were not strong enough."</p>
+      <p><strong>Russo-Japanese War (1904–05):</strong> Japan wins. Portsmouth Treaty mediated by US. Public outraged — no indemnity, no territory. Hibiya Riots.</p>
+      <p><em>→ Connects to Readings 3 & 4: Fukuzawa's "civilization" theory and the Rescript provide the ideology behind Japanese imperialism</em></p>
+    </div>
+
+    <div class="card japan">
+      <div class="card-tag japan">Japan — Week 9</div>
+      <h3>Taisho Democracy & Militarism</h3>
+      <p>Taisho era (1912–26): weak emperor, stronger parties, Army vs. Seiyukai rivalry. Universal male suffrage achieved 1925 under PM Kato Komei.</p>
+      <p>Right-wing violence escalates: PM Hara assassinated 1921; PM Hamaguchi shot 1930; Zhang Zuolin assassinated 1928; Mukden Incident 1931.</p>
+      <p>Great Kanto Earthquake (1923): ~100,000 dead; mobs massacre Koreans in Tokyo.</p>
+      <p><em>→ Connects to the Imperial Rescript (Reading 4): nationalist ideology channels loyalty to the emperor and state, fueling militarist sacrifice</em></p>
+    </div>
+
+    <div class="card korea">
+      <div class="card-tag korea">Korea — Week 9</div>
+      <h3>Colonial Rule in Korea</h3>
+      <p><strong>Key dates:</strong> 1905 Protectorate → 1907 Kojong abdicates → 1910 Formal annexation → renamed "Chosen"</p>
+      <p><strong>Military Rule (1910–19):</strong> Kempeitai (military police), all private newspapers closed, all organizations banned, Land Survey Ordinance → 40% of farmland seized.</p>
+      <p><strong>March First Movement (1919):</strong> Students + Ch'ondogyo + Christian leaders plan independence declaration. Widespread protests. Japanese crack down brutally.</p>
+      <p><strong>Cultural Rule (bunka seiji):</strong> After 1919, new Governor General Saito Makoto promises modest reforms.</p>
+      <p><em>→ Connects to Lost Names (Reading 5): Kim's memoir shows daily life under military/cultural rule — school drills, name changes, collaboration, resistance</em></p>
+    </div>
+
+    <div class="card vietnam">
+      <div class="card-tag vietnam">Vietnam — Week 9</div>
+      <h3>Colonial Rule in Vietnam</h3>
+      <p><strong>Phan Boi Chau:</strong> Led "Go East" (Dong Du) movement — sent ~300 Vietnamese to study in Japan 1906–09. Japan expelled them after the 1907 Franco-Japanese agreement.</p>
+      <p><strong>Phan Chu Trinh:</strong> Collaborationist approach — work with France to modernize, abolish Vietnamese monarchy.</p>
+      <p><strong>Ho Chi Minh:</strong> Born 1890, went to Paris, co-authored petition to Woodrow Wilson in 1919. Founded Vietnamese Youth League in Guangzhou 1925, Vietnamese Communist Party February 1930.</p>
+      <p><strong>WWII:</strong> Vichy France let Japan station 75,000 troops in Indochina. Ho Chi Minh established Viet Minh. Declared independence Sept. 2, 1945.</p>
+      <p><em>→ Connects to Readings 8: Ho's Declaration and Giap's strategy are direct products of the colonial experience described in the slides</em></p>
+    </div>
+
+    <div class="card china">
+      <div class="card-tag china">China — Week 10</div>
+      <h3>WWII: Nationalists & Communists</h3>
+      <p><strong>New Culture Movement (1915–20s):</strong> Chen Duxiu's New Youth journal; Hu Shi advocates colloquial Chinese; "Mr. Democracy" and "Mr. Science"</p>
+      <p><strong>May Fourth (1919):</strong> 3,000 students protest Versailles giving German holdings in Shandong to Japan.</p>
+      <p><strong>CCP founded 1921</strong> in Shanghai. Chen Duxiu + Li Dazhao; Mao Zedong among 13 delegates.</p>
+      <p><strong>Chiang Kai-shek:</strong> Shanghai Massacre 1927 — slaughters CCP. Long March (1934–35): 100,000 start, 10,000 survive. Mao emerges as leader in Yan'an.</p>
+      <p><strong>Mukden Incident (1931) → Full-scale war 1937 → Nanjing Massacre Dec. 1937</strong></p>
+      <p><em>→ Connects to To Live (Reading 7): Fugui's conscription + the siege shows the Civil War from an ordinary peasant's perspective</em></p>
+    </div>
+
+    <div class="card global">
+      <div class="card-tag global">Global — Week 11</div>
+      <h3>The End of Japanese Domination</h3>
+      <p><strong>Potsdam Declaration (July 26, 1945):</strong> Churchill + Truman + Chiang — surrender or face "prompt and utter destruction."</p>
+      <p><strong>Atomic bombs (Aug. 6 & 9, 1945):</strong> Hiroshima then Nagasaki. 40% of Japan's urban area eventually obliterated; 9 million homeless.</p>
+      <p><strong>Debate:</strong> By July 12, the Emperor signaled willingness to end the war — but not via "unconditional surrender." Was the bomb necessary?</p>
+      <p><strong>US Occupation (1945–51):</strong> MacArthur as SCAP. New constitution 1947. Article IX renounces war. Tokyo War Trials. Emperor Hirohito not tried. Land reform, zaibatsu broken up.</p>
+      <p><strong>"Reverse Course" (1949+):</strong> Cold War prompts US to rebuild Japan as anti-communist ally.</p>
+      <p><em>→ Connects to Readings 6 (Hida/Hiroshima), 5 (Lost Names liberation), and film Grave of the Fireflies</em></p>
+    </div>
+  </div>
+
+  <div class="connections">
+    <h3>🔗 Cross-Reading Connections You Must Know</h3>
+    <ul>
+      <li><strong>Sun Yat-sen (1894) → Fukuzawa (1875):</strong> Both argue that Asia needs more than military hardware — national spirit/human talent and education are the real keys to strength. Both look to Japan as a model (at least initially).</li>
+      <li><strong>Liang Qichao → March First Movement / Korean Independence:</strong> Liang's concept of "clansmen vs. citizens" appears in Korean nationalist thinking too. His writings were translated into Korean and deeply influenced Korean reformers.</li>
+      <li><strong>Fukuzawa's "civilization" theory → Imperial Rescript:</strong> Fukuzawa provides the intellectual framework (Japan must advance to "civilization"); the Rescript provides the mechanism (sacrifice for the emperor-state). Together they power Meiji imperialism.</li>
+      <li><strong>Imperial Rescript → Lost Names:</strong> The Rescript's assimilation ideology (doka) is what the school in Lost Names is implementing — military drills, bowing toward Tokyo, Japanese songs, suppressing Korean identity.</li>
+      <li><strong>Ho Chi Minh's Declaration → Liang Qichao's observation:</strong> Ho uses Western liberal values (U.S. Declaration, French Rights of Man) against colonialism — exactly the kind of modern "citizenship" thinking Liang said the Chinese lacked. Vietnam had to build this national consciousness from scratch.</li>
+      <li><strong>Grave of the Fireflies + Hida's Hiroshima + Potsdam slides:</strong> These three together form a complete picture of Japan's defeat — the human cost of Allied bombing (firebombing AND atomic bombs), the physical and psychological destruction, and the political machinery of surrender and occupation.</li>
+      <li><strong>To Live → Chinese Civil War slides:</strong> Fugui's conscription by the Nationalists and liberation by the Communists mirrors the slide content about the CCP's guerrilla tactics and the Guomindang's financial mismanagement. His survival and Long Er's execution shows how land reform worked on the ground.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SECTION 3: TIMELINE
+══════════════════════════════════════════════════ -->
+<section class="section" id="timeline">
+  <div class="sec-title">📅 Master <span>Timeline</span></div>
+
+  <div class="callout">
+    <div class="callout-icon">💡</div>
+    <p><strong>Professor's tip:</strong> The "Wilsonian Moment" of 1919 is the single most important hinge point in Unit 3 — it simultaneously triggered the May Fourth Movement in China, the March First Movement in Korea, and a reform movement in Vietnam. Know this!</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-block">
+      <div class="tl-year">1868</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Meiji Restoration — overthrows Tokugawa Shogunate, establishes constitutional monarchy</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1875</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Fukuzawa publishes "Outline of a Theory of Civilization" — blueprint for modernization and intellectual foundation for imperialism</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1887</div>
+      <div class="tl-event"><span class="tl-country vietnam">Vietnam</span> French complete unification of Indochina</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1890</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Imperial Rescript on Education issued — fuses Confucian values with imperial loyalty and Social Darwinism</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1894</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Sun Yat-sen proposes reform to Li Hongzhang — rejected → begins path to revolution</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Japan sends 8,000 troops to Korea; First Sino-Japanese War begins</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1895</div>
+      <div class="tl-event"><span class="tl-country global">Global</span> Treaty of Shimonoseki: China loses Taiwan, Korea independence recognized, pays huge indemnity</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Triple Intervention: Russia/France/Germany force Japan off Liaodong — humiliation that fuels militarism</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1896</div>
+      <div class="tl-event"><span class="tl-country korea">Korea</span> Philip Jaesohn founds the Independence Association (Tongnip hyŏphoe) — first modern Korean nationalist organization</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1898</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Hundred Days of Reform — Guangxu Emperor + Kang Youwei; crushed by Empress Dowager Cixi's coup</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Ito Hirobumi founds Seiyukai party</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1900</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Boxer Rebellion — crushed by 8-nation force; 450 million tael indemnity</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1903</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Liang Qichao publishes "Observations of America" — concludes China not ready for democracy, needs autocracy first</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1904–05</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Russo-Japanese War — Japan wins but Portsmouth Treaty gives no indemnity; public riots at Hibiya Park</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1905</div>
+      <div class="tl-event"><span class="tl-country korea">Korea</span> Japan establishes Protectorate over Korea; Ito Hirobumi as Resident-General</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Sun Yat-sen founds Revolutionary Alliance (Tongmeng Hui) in Tokyo; Three People's Principles</div>
+      <div class="tl-event"><span class="tl-country vietnam">Vietnam</span> Phan Boi Chau begins "Go East" (Dong Du) movement — ~300 Vietnamese study in Japan 1906–09</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1907</div>
+      <div class="tl-event"><span class="tl-country vietnam">Vietnam</span> France & Japan recognize each other's colonial zones — Dong Du movement collapses</div>
+      <div class="tl-event"><span class="tl-country korea">Korea</span> Kojong abdicates; Japan tightens control</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1909</div>
+      <div class="tl-event"><span class="tl-country korea">Korea</span> Korean independence fighter assassinates Ito Hirobumi in Harbin</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1910</div>
+      <div class="tl-event"><span class="tl-country korea">Korea</span> Japan formally annexes Korea → renamed "Chosen"; Land Survey Ordinance begins, 40% of farmland eventually seized</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1911</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Wuchang Uprising (Oct. 9) → Qing Dynasty falls → Republic of China established</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1912</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Meiji Emperor dies → Taisho era begins (weak emperor, rising parties)</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1914–18</div>
+      <div class="tl-event"><span class="tl-country global">WWI</span> Japan declares war on Germany, seizes German holdings in Shandong and Pacific. Vietnam sends ~90,000 to France.</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1915</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> "Twenty-One Demands" issued to China — aggressive expansion of Japanese influence</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Chen Duxiu founds New Youth journal — New Culture Movement begins</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1919 ⚡</div>
+      <div class="tl-event"><span class="tl-country global">Versailles</span> THE WILSONIAN MOMENT: Treaty of Versailles confirms Japanese holdings in Shandong; triggers independence movements across East Asia</div>
+      <div class="tl-event"><span class="tl-country korea">Korea</span> March First Movement — mass independence protests; Japanese crack down brutally → leads to "Cultural Rule"</div>
+      <div class="tl-event"><span class="tl-country china">China</span> May Fourth Movement — 3,000 students protest in Beijing; Guomindang refuses to sign Versailles Treaty</div>
+      <div class="tl-event"><span class="tl-country vietnam">Vietnam</span> Ho Chi Minh (as Nguyen Ai Quoc) petitions Woodrow Wilson — ignored; turns to communism</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1921</div>
+      <div class="tl-event"><span class="tl-country china">China</span> CCP founded in Shanghai — Chen Duxiu + Li Dazhao; Mao Zedong among 13 delegates</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1923</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Great Kanto Earthquake — 100,000 dead; mobs massacre Koreans in Tokyo</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1925</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Universal male suffrage (age 25+) under PM Kato Komei — peak of Taisho Democracy</div>
+      <div class="tl-event"><span class="tl-country vietnam">Vietnam</span> Ho Chi Minh establishes Vietnamese Youth League in Guangzhou</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1926</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Showa era begins (Emperor Hirohito)</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Chiang Kai-shek launches "Northern Expedition" against warlords</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1927</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Shanghai Massacre (Apr. 12): Chiang slaughters CCP; Guomindang capital moves to Nanjing</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1930</div>
+      <div class="tl-event"><span class="tl-country vietnam">Vietnam</span> Ho Chi Minh co-founds Vietnamese Communist Party in Hong Kong (later: Indochinese Communist Party)</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1931</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Mukden Incident — Army stages false flag attack on South Manchuria Railway → invades Manchuria → Manchukuo puppet state</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Mao establishes Chinese Soviet Republic (Jiangxi Soviet)</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1933</div>
+      <div class="tl-event"><span class="tl-country korea">Korea</span> Lost Names Ch. 1: narrator's family flees to Manchuria across frozen Tuman River (father beaten by Thought Police)</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1934–35</div>
+      <div class="tl-event"><span class="tl-country china">China</span> The Long March — 100,000 start, ~10,000 survive; Mao consolidates leadership in Yan'an</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1937</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Full-scale Sino-Japanese War begins. December: Nanjing Massacre begins (Dec. 13)</div>
+      <div class="tl-event"><span class="tl-country korea">Korea</span> Lost Names Ch. 2: family returns; narrator beaten by Japanese teacher for singing "Danny Boy"</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1940</div>
+      <div class="tl-event"><span class="tl-country global">Global</span> France surrenders to Germany → Vichy government allows Japan to station troops in Indochina</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1941</div>
+      <div class="tl-event"><span class="tl-country vietnam">Vietnam</span> Ho Chi Minh crosses into Vietnam, forms Viet Minh (communist-nationalist alliance)</div>
+      <div class="tl-event"><span class="tl-country global">Global</span> Japan bombs Pearl Harbor → US enters war</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1945 ⚡</div>
+      <div class="tl-event"><span class="tl-country global">July 26</span> Potsdam Declaration: surrender or face "prompt and utter destruction"</div>
+      <div class="tl-event"><span class="tl-country global">Aug. 6 & 9</span> Atomic bombs dropped on Hiroshima and Nagasaki</div>
+      <div class="tl-event"><span class="tl-country japan">Aug. 15</span> Emperor Hirohito announces surrender on radio — Lost Names final chapter; Grave of the Fireflies setting</div>
+      <div class="tl-event"><span class="tl-country vietnam">Sept. 2</span> Ho Chi Minh reads Declaration of Independence in Hanoi's Ba Dinh Square</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1946–48</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Tokyo War Crime Tribunals. New Constitution (1947) — Article IX renounces war forever. Emperor Hirohito not tried.</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1947–49</div>
+      <div class="tl-event"><span class="tl-country china">China</span> Civil War: Communist People's Liberation Army defeats Guomindang (Nationalists). To Live novel context.</div>
+      <div class="tl-event"><span class="tl-country china">Oct. 1949</span> Mao Zedong proclaims People's Republic of China</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1950–51</div>
+      <div class="tl-event"><span class="tl-country global">Global</span> Korean War begins. MacArthur leaves Japan. US "Reverse Course" → Japan rebuilt as Cold War ally</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1951</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> US-Japan Peace Treaty — US troops stay in Japan; US keeps nuclear weapons; Japan cannot wage war</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1954</div>
+      <div class="tl-event"><span class="tl-country vietnam">Vietnam</span> Battle of Dien Bien Phu — Viet Minh defeats France. Geneva Accords divide Vietnam at 17th parallel</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1960</div>
+      <div class="tl-event"><span class="tl-country japan">Japan</span> Revised US-Japan Treaty — biggest protests in Japanese history; PM Kishi assassinated at debate</div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-year">1966</div>
+      <div class="tl-event"><span class="tl-country vietnam">Vietnam</span> Ho Chi Minh's Appeal to the Nation — US has 400,000 troops; Ho declares: "Nothing is more precious than independence and freedom"</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SECTION 4: KEY CONCEPTS
+══════════════════════════════════════════════════ -->
+<section class="section" id="concepts">
+  <div class="sec-title">🔑 Key <span>Concepts & Terms</span></div>
+
+  <div class="callout">
+    <div class="callout-icon">⚠️</div>
+    <p><strong>Know these cold for the exam.</strong> Be able to define, give an example, and explain why it matters to the unit's themes.</p>
+  </div>
+
+  <table class="concept-table">
+    <thead>
+      <tr>
+        <th>Term</th>
+        <th>Definition & Significance</th>
+        <th>Source / Context</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="term">Kokutai</td>
+        <td>"National polity" — the idea that Japan's essential character is defined by the Emperor's lineage and the subjects' loyalty and filial piety to the throne. Used to justify total self-sacrifice for the state.</td>
+        <td>Imperial Rescript on Education (1890)</td>
+      </tr>
+      <tr>
+        <td class="term">Bunmei kaika</td>
+        <td>"Civilization and Enlightenment" — Japan's Meiji-era movement to deliberately adopt Western civilization. Fukuzawa Yukichi was its foremost intellectual.</td>
+        <td>Fukuzawa, Outline of Civilization (1875)</td>
+      </tr>
+      <tr>
+        <td class="term">Doka</td>
+        <td>"Assimilation" — Japan's colonial policy to absorb Koreans (and other colonized peoples) into the Japanese nation, erasing local languages, names, and customs. Justified by racial/cultural "similarity."</td>
+        <td>GGK (Government General of Korea), 1910+</td>
+      </tr>
+      <tr>
+        <td class="term">Budan seiji</td>
+        <td>"Military rule" — the period of harsh Japanese colonial governance in Korea from 1910–1919, characterized by kempeitai policing, land seizure, and the banning of civil society.</td>
+        <td>Slides — Colonial Korea</td>
+      </tr>
+      <tr>
+        <td class="term">Bunka seiji</td>
+        <td>"Cultural rule" — the more moderate Japanese colonial policy in Korea after the March First Movement (1919); allowed limited Korean language newspapers and civic organizations.</td>
+        <td>Slides — Colonial Korea</td>
+      </tr>
+      <tr>
+        <td class="term">Minzu / Minjok</td>
+        <td>"Ethnic nation" — the concept of an ethno-national community, adopted across East Asia with similar characters (民族) but different pronunciations. Formed the basis of nationalist identity movements.</td>
+        <td>Slides — Trends: Ethno-nationalism</td>
+      </tr>
+      <tr>
+        <td class="term">Wilsonian Moment</td>
+        <td>After WWI, U.S. President Wilson's principle of "self-determination" raised hopes for independence across colonized nations. The failure of Versailles to deliver on this promise triggered the May Fourth Movement (China), March First Movement (Korea), and reform movements in Vietnam — all in 1919.</td>
+        <td>Slides — WWI Aftermath</td>
+      </tr>
+      <tr>
+        <td class="term">Three People's Principles</td>
+        <td>Sun Yat-sen's guiding ideology: 民族 (nationalism/ethnic nation), 民权 (democracy/people's rights), 民生 (livelihood/people's welfare). Foundation of the Guomindang.</td>
+        <td>Sun Yat-sen, 1903; Reading 1</td>
+      </tr>
+      <tr>
+        <td class="term">Long March (1934–35)</td>
+        <td>The CCP's 6,000-mile retreat from Jiangxi Soviet to Yan'an, Shaanxi, pursued by the Guomindang. Only ~10% of 100,000 soldiers survived. Became the founding myth of the CCP; solidified Mao's leadership.</td>
+        <td>Slides — WWII China & Japan</td>
+      </tr>
+      <tr>
+        <td class="term">Mukden Incident (1931)</td>
+        <td>Japanese Army officer Ishihara Kanji staged a false-flag explosion on the South Manchuria Railway, blaming Chinese saboteurs, to justify invading Manchuria. Classic example of the Japanese Army acting independently of civilian government.</td>
+        <td>Slides — WWII China & Japan</td>
+      </tr>
+      <tr>
+        <td class="term">Viet Minh</td>
+        <td>The communist-nationalist independence alliance founded by Ho Chi Minh in 1941, combining the Vietnamese Communist Party with other nationalist groups. It fought both Japan and France and declared Vietnamese independence in 1945.</td>
+        <td>Slides — Communism in Vietnam; Reading 8</td>
+      </tr>
+      <tr>
+        <td class="term">Article IX</td>
+        <td>The "peace clause" of Japan's 1947 constitution, written under US occupation: Japan "forever renounces war as a sovereign right" and may not maintain land, sea, or air forces. Still controversial today.</td>
+        <td>Slides — End of Japanese Domination</td>
+      </tr>
+      <tr>
+        <td class="term">Clansmen vs. Citizens</td>
+        <td>Liang Qichao's argument that Chinese social identity is organized around family/clan, not the individual, making Chinese unsuited for democracy. "Citizens" of a nation-state require loyalty to an abstract nation, not just one's family.</td>
+        <td>Liang Qichao, Reading 2</td>
+      </tr>
+      <tr>
+        <td class="term">Kempeitai</td>
+        <td>Japanese military police force that enforced colonial regulations in Korea, operating largely outside civilian legal institutions. Synonymous with colonial terror and torture.</td>
+        <td>Slides — Colonial Korea</td>
+      </tr>
+      <tr>
+        <td class="term">Comfort Women (ianfu)</td>
+        <td>Women — mainly from Korea, China, and Southeast Asia — forced into sexual slavery by the Japanese military during WWII. Japan's Central China command officially authorized these "comfort stations." One of the most contested human rights issues between Japan and its neighbors today.</td>
+        <td>Slides — WWII China & Japan</td>
+      </tr>
+      <tr>
+        <td class="term">People's War (Giap)</td>
+        <td>Vo Nguyen Giap's military doctrine: guerrilla warfare where every citizen becomes a soldier and every village a fortress. Prioritize destroying enemy manpower over holding territory. Derived from Mao's principles but adapted for Vietnam. Defeated both France and the United States.</td>
+        <td>Reading 8 — Vo Nguyen Giap</td>
+      </tr>
+      <tr>
+        <td class="term">"Reverse Course"</td>
+        <td>U.S. policy shift in Japan after 1949 (fall of China to communism). Instead of democratizing Japan, the US began rebuilding it as an anti-communist military-industrial partner. Purged officials were reinstated; labor strikes suppressed; Japan pressured not to recognize the PRC.</td>
+        <td>Slides — End of Japanese Domination</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SECTION 5: ESSAY GUIDE
+══════════════════════════════════════════════════ -->
+<section class="section" id="essays">
+  <div class="sec-title">✍️ Essay <span>Question Guide</span></div>
+
+  <div class="callout">
+    <div class="callout-icon">🎯</div>
+    <p><strong>Formula for a great 4–6 sentence essay answer:</strong> (1) Direct answer / thesis. (2) Historical context — when and why. (3) Specific evidence from readings or slides. (4) Second piece of evidence or counterpoint. (5) Broader significance or connection to another reading/theme. (6) Wrap up — what this reveals about the unit's big questions.</p>
+  </div>
+
+  <div class="essay-block">
+    <h3>Q: "What are the 'four items' that explain Europe's wealth according to Sun Yat-sen? Why does he propose them?"</h3>
+    <ol>
+      <li>Sun argued Europe's wealth rested on four principles rather than just military power ("ships and guns"): development of human talent, full utilization of land, maximum efficiency of objects (machinery), and free circulation of goods.</li>
+      <li>He proposed this reform in 1894 to the Qing official Li Hongzhang, at a moment when China was clearly losing the First Sino-Japanese War and needed a credible alternative to pure militarism.</li>
+      <li>Sun used Japan as a positive model — it succeeded because it implemented these four principles nationwide without internal obstruction. China, by contrast, was blocked by entrenched traditional ideas and a system that rewarded "eight-legged essay" scholars over practical reformers.</li>
+      <li>The machinery argument was particularly important: Sun believed electricity and industrial technology would free humans from physical labor and multiply China's natural resources for the benefit of all.</li>
+      <li>His failure to even meet Li Hongzhang (because he lacked examination credentials and northern connections) proved his own point: China's systemic barriers blocked exactly the kind of talent development he was advocating.</li>
+      <li>This proposal connects to Fukuzawa's similar argument in Japan — civilization is about intelligence and institutional spirit, not just weapons.</li>
+    </ol>
+  </div>
+
+  <div class="essay-block">
+    <h3>Q: "What does Liang Qichao say about China after visiting America? What does he conclude about Chinese readiness for democracy?"</h3>
+    <ol>
+      <li>Liang concluded that Chinese people, as of 1903, were fundamentally unready for democracy and that imposing it immediately would be "national suicide."</li>
+      <li>After visiting the Chinese community in San Francisco — which he found disorderly and faction-ridden — he argued that Chinese social organization was based on the clan and family, not the individual, making Chinese "clansmen but not citizens" incapable of the impersonal national loyalty democracy requires.</li>
+      <li>He also observed a "village mentality" — loyalty to one's hometown outweighing national identity — both in San Francisco's Chinatown and throughout China itself.</li>
+      <li>His observations of America were not purely admiring: he documented extreme inequality (70% of wealth held by 200,000 people), lynching of Black Americans, and the predatory power of corporate trusts — leading him to conclude "socialism cannot be avoided."</li>
+      <li>His prescription was a period of 20–50 years of strong autocratic rule (like Cromwell or the ancient Chinese reformer Shang Yang) to "forge and temper" the Chinese people before democracy could work.</li>
+      <li>This conclusion had enormous consequences: it helped delay democratic reform in China and influenced later reformers who similarly argued that China needed strong central guidance before liberalization.</li>
+    </ol>
+  </div>
+
+  <div class="essay-block">
+    <h3>Q: "What is Fukuzawa Yukichi's theory of civilization? How might his ideas have contributed to Japanese imperialism?"</h3>
+    <ol>
+      <li>Fukuzawa argued in 1875 that human history progresses through three universal stages — savagery, barbarism, and civilization — with Western Europe and the United States at the highest stage, and Japan, China, and Turkey at the "semideveloped" middle stage.</li>
+      <li>His core argument was that civilization is not created by great individual leaders but by the "spirit of a nation" — and Japan's most urgent task was to cultivate this spirit through education and intellectual reform, particularly by closing the "intelligence gap" with the West.</li>
+      <li>Fukuzawa's framework had an inherently hierarchical and imperialist logic: by placing Japan below the West but above "uncivilized" neighbors, it implied Japan had both the right and the responsibility to "civilize" Korea and China.</li>
+      <li>The Imperial Rescript on Education (1890) operationalized Fukuzawa's ideas — if civilization requires a national spirit of loyalty and sacrifice, the Rescript was the mechanism to build that spirit in every Japanese schoolchild.</li>
+      <li>Japanese officials used this "civilization" ideology to justify colonial rule in Korea under assimilation (doka) — the idea that Japan was bringing Korea to a higher stage of development, just as the West had done to Japan.</li>
+      <li>The bitter irony is that Fukuzawa's own text also insisted that civilization was an "open-ended process" and that the West was not perfect — but this nuance was lost as the ideology was weaponized for empire.</li>
+    </ol>
+  </div>
+
+  <div class="essay-block">
+    <h3>Q: "What was the experience of Japanese colonization for ordinary Koreans, according to Lost Names?"</h3>
+    <ol>
+      <li>Richard E. Kim's semi-autobiographical novel presents Japanese colonial rule not as an abstract political fact but as a daily assault on Korean identity, dignity, and family life.</li>
+      <li>At school, Korean children were subjected to military-style indoctrination: wearing uniforms, performing drills, bowing toward Tokyo every morning, and being forced to sing Japanese songs celebrating violence against China — with physical punishment for any sign of Korean cultural expression.</li>
+      <li>The "Danny Boy" incident is particularly revealing: the narrator is beaten by a Japanese teacher for singing an English folk song learned from missionaries, while a Korean classmate betrays him to the teacher — showing how colonialism created collaborators within the colonized community itself.</li>
+      <li>The grandfather's advice — "the Japanese can insult and humiliate you, but they can't take your brain away" — represents a form of interior resistance, preserving identity and self-worth when external expression was impossible.</li>
+      <li>The liberation chapter shows the psychological and social transformation when Japanese authority collapsed: the grandfather retrieving a hidden Korean flag, the narrator helping plan the peaceful takeover of the police station, and the father's ambivalent relief — tempered by shame that his generation had waited passively for liberation rather than winning it.</li>
+      <li>The novel thus connects directly to the slide content on doka (assimilation), the kempeitai, and the March First Movement — colonialism was not just political and economic but a systematic attempt to replace Korean selfhood with Japanese subjecthood.</li>
+    </ol>
+  </div>
+
+  <div class="essay-block">
+    <h3>Q: "How did Ho Chi Minh's Declaration of Independence draw on Western ideas to challenge Western colonialism?"</h3>
+    <ol>
+      <li>Ho Chi Minh's September 2, 1945 Declaration of Independence is a masterwork of rhetorical strategy: it opens by quoting both the American Declaration of Independence and the French Declaration of the Rights of Man to argue that Vietnam's independence was grounded in the same universal principles that France and the United States claimed to champion.</li>
+      <li>This rhetorical move was deliberately ironic — Ho was turning the colonizers' own founding texts against them, implying that the French had betrayed their own Enlightenment values for eighty years of exploitation, and that the United States, as a former colony that had declared independence from Britain, had a particular obligation to support Vietnamese self-determination.</li>
+      <li>His list of French abuses (more prisons than schools, monopolized trade, opium policy, famine that killed two million) mirrors the rhetorical structure of the American Declaration's list of grievances against King George — making the Vietnamese case legible in the universal language of liberal rights.</li>
+      <li>He also made a sovereignty claim based on resistance rather than Western recognition: Vietnam "wrested independence from the Japanese," not from France, making the new state's legitimacy based on its own people's action, not colonial transfer.</li>
+      <li>This strategy directly responded to the failure of the 1919 Wilsonian Moment — when Ho had co-authored a petition to Woodrow Wilson and received no response. By 1945, he had concluded that liberal ideals could only be backed by military force and communist organization, hence the parallel development of the Viet Minh.</li>
+      <li>The Declaration's brilliance — and its tragedy — is that the United States ultimately chose to support French recolonization anyway, revealing the limits of liberal universalism when it conflicted with Cold War geopolitics.</li>
+    </ol>
+  </div>
+
+  <div class="essay-block">
+    <h3>Q: "Was the atomic bombing of Japan 'necessary'? What factors should be considered?"</h3>
+    <ol>
+      <li>The necessity of the atomic bombings remains one of the most contested historical debates; the slides present multiple factors that complicate a simple "yes" or "no" answer.</li>
+      <li>The argument for necessity rests on the Allied demand for "unconditional surrender" (Potsdam Declaration) — Japan's military refused to capitulate and had asked citizens to die "like shattered jewels," and a land invasion was projected to cost enormous casualties on both sides.</li>
+      <li>However, the slides also note that by July 12, 1945, Emperor Hirohito had already signaled willingness to end the war — just not via the specific formula of "unconditional surrender" — raising the possibility that diplomatic flexibility could have ended the war without the bombs.</li>
+      <li>Moreover, the Soviet Union's declaration of war on Japan (immediately after Hiroshima) may have been equally or more decisive in forcing Japan's surrender, and this factor was available to Allied planners.</li>
+      <li>Dr. Hida's testimony (Reading 6) makes the human cost viscerally clear: the immediate deaths, radiation sickness systematically killing survivors "according to the laws of nuclear physics," and multi-generational genetic damage — a form of suffering that conventional military calculus did not account for.</li>
+      <li>The broader context matters too: the slides emphasize that 40% of Japan's urban area was already obliterated by conventional firebombing — the atomic bombs were not anomalous in their destruction so much as in their long-term radiological effects, which redefined what "weapons" could do to civilian populations.</li>
+    </ol>
+  </div>
+
+  <div class="essay-block">
+    <h3>Q: "What regional trends contributed to the nearly simultaneous rise of nationalist movements in China, Korea, and Vietnam?"</h3>
+    <ol>
+      <li>Nationalist movements arose nearly simultaneously across East Asia in the late 19th and early 20th centuries because they shared a common set of catalysts: the example of Japan's successful modernization, the spread of the vernacular press, Social Darwinist ideologies of national competition, and the humiliation of Western and Japanese imperialism.</li>
+      <li>Japan's victory over China in 1895 and over Russia in 1905 proved to activists across the region that an Asian nation could modernize and defeat Western powers — making Japan simultaneously a model to emulate and (increasingly) a threat to resist.</li>
+      <li>The vernacular press was crucial: newspapers in Chinese, Korean, and Vietnamese allowed ideas to spread outside the educated elite. Crucially, Liang Qichao's writings were published in China AND translated and distributed in Korea, creating an intellectual commons across national borders.</li>
+      <li>The concept of the "ethnic nation" (minzu in Chinese, minzoku in Japanese, minjok in Korean) — shared characters across all three languages — gave nationalists a new vocabulary for claiming collective identity that transcended loyalty to a dynasty or village.</li>
+      <li>The 1919 Wilsonian Moment was the final accelerant: the Versailles Peace Conference's failure to deliver self-determination for colonized peoples simultaneously disillusioned and radicalized nationalist movements, producing the May Fourth Movement in China, the March First Movement in Korea, and a turn toward communism in Vietnam's Ho Chi Minh.</li>
+      <li>These parallel movements were not coincidental — they were connected by shared texts, shared experiences of colonial humiliation, and the shared infrastructure of print capitalism, student travel (especially to Japan), and eventually the Comintern's communist network.</li>
+    </ol>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
